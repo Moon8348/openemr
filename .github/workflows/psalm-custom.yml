@@ -1,0 +1,37 @@
+
+name: Psalm Custom Security Scan
+
+on:
+  push:
+    branches: [ "psalm-custom-workflow" ]
+  pull_request:
+    branches: [ "psalm-custom-workflow" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  psalm-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout OpenEMR
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      - name: Check PHP version
+        run: php --version
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Download and Test Psalm
+        run: |
+          curl -L https://github.com/vimeo/psalm/releases/latest/download/psalm.phar -o psalm.phar
+          php psalm.phar --version
