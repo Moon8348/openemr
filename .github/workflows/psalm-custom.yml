@@ -31,7 +31,10 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Download and Test Psalm
+      - name: Download Psalm
         run: |
           curl -L https://github.com/vimeo/psalm/releases/latest/download/psalm.phar -o psalm.phar
           php psalm.phar --version
+
+      - name: Initialize Psalm Configuration
+        run: php psalm.phar --init
