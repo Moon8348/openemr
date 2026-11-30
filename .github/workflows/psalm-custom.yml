@@ -44,6 +44,11 @@ jobs:
         run: php psalm.phar --taint-analysis --report=results.sarif interface/
         continue-on-error: true
 
+      - name: Show Psalm Security Results
+        if: always()
+        run: |
+          php psalm.phar --taint-analysis --output-format=console interface/ || true
+
       - name: Upload Psalm Results to GitHub
         uses: github/codeql-action/upload-sarif@v4
         if: always()
